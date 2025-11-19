@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}워크숍{% endblock %}
+
+{% block content %}
+<h2>워크숍 모듈</h2>
+<section class="card-grid">
+    {% for workshop in workshops %}
+        <article class="card">
+            <p class="badge">{{ workshop.get_difficulty_display }}</p>
+            <h3><a href="{{ workshop.get_absolute_url }}">{{ workshop.title }}</a></h3>
+            <p>{{ workshop.description|truncatechars:120 }}</p>
+            <small>{{ workshop.start_date }} 시작</small>
+        </article>
+    {% empty %}
+        <p>등록된 워크숍이 없습니다.</p>
+    {% endfor %}
+</section>
+{% endblock %}

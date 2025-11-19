@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}학습 노트{% endblock %}
+
+{% block content %}
+<h2>{{ user.display_name|default:user.username }}님의 학습 노트</h2>
+<a class="button" href="{% url 'core:note_create' %}">새 노트 작성</a>
+<section class="card-grid">
+    {% for note in notes %}
+        <article class="card">
+            <p class="badge">{{ note.get_level_display }}</p>
+            <h3>{{ note.title }}</h3>
+            <p>{{ note.body|truncatechars:120 }}</p>
+            <small>{{ note.created_at|date:"Y-m-d H:i" }}</small>
+        </article>
+    {% empty %}
+        <p>아직 노트가 없습니다. 배운 내용을 기록해 보세요!</p>
+    {% endfor %}
+</section>
+{% endblock %}

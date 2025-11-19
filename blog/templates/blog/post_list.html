@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}블로그{% endblock %}
+
+{% block content %}
+<section class="card">
+    <form method="get">
+        <label>검색
+            <input type="text" name="q" placeholder="키워드" value="{{ request.GET.q }}">
+        </label>
+        <button type="submit">검색</button>
+        {% if user.is_authenticated %}
+            <a href="{% url 'blog:post_create' %}">글쓰기</a>
+        {% endif %}
+    </form>
+</section>
+
+<section class="card-grid">
+    {% for post in posts %}
+        <article class="card">
+            <p class="badge">{{ post.category }}</p>
+            <h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+            <p>{{ post.summary }}</p>
+            <small>by {{ post.author.display_name|default:post.author.username }} · {{ post.published_at|date:"m/d H:i" }}</small>
+        </article>
+    {% empty %}
+        <p>게시글이 없습니다.</p>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}{{ object.title }} 워크숍{% endblock %}
+
+{% block content %}
+<article class="card">
+    <h2>{{ object.title }}</h2>
+    <p>{{ object.description }}</p>
+    <p>난이도: {{ object.get_difficulty_display }}</p>
+    {% if user.is_authenticated %}
+        <form method="post" action="{% url 'workshops:enroll' slug=object.slug %}">
+            {% csrf_token %}
+            {% if enrollment %}
+                <button type="submit" disabled>등록됨</button>
+                <p>진행률: {{ progress }}%</p>
+            {% else %}
+                <button type="submit">등록하기</button>
+            {% endif %}
+        </form>
+    {% else %}
+        <p><a href="{% url 'accounts:login' %}">로그인</a> 후 등록할 수 있습니다.</p>
+    {% endif %}
+</article>
+
+<h3>레슨</h3>
+<ul class="card">
+    {% for item in lesson_status %}
+        <li>
+            <strong>{{ item.lesson.order }}. {{ item.lesson.title }}</strong> - {{ item.lesson.objective }}
+            {% if user.is_authenticated and enrollment %}
+                <form method="post" action="{% url 'workshops:toggle' slug=object.slug lesson_id=item.lesson.id %}">
+                    {% csrf_token %}
+                    <button type="submit">
+                        {% if item.progress and item.progress.is_completed %}
+                            완료 취소
+                        {% else %}
+                            완료 표시
+                        {% endif %}
+                    </button>
+                </form>
+            {% endif %}
+        </li>
+    {% empty %}
+        <li>등록된 레슨이 없습니다.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

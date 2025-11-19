@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}대시보드{% endblock %}
+
+{% block content %}
+<h2>{{ user.display_name|default:user.username }}님의 학습 대시보드</h2>
+<section class="card-grid">
+    {% for level, topics in learning_focus.items %}
+        <article class="card">
+            <h3>{{ level|title }}</h3>
+            <ul>
+                {% for topic in topics %}
+                    <li>{{ topic }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+    {% endfor %}
+</section>
+<p><a href="{% url 'accounts:profile' %}">프로필 업데이트</a></p>
+{% endblock %}

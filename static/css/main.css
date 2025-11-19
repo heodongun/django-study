@@ -1,0 +1,80 @@
+:root {
+    font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    background-color: #f5f7fb;
+    color: #111;
+}
+
+body {
+    margin: 0;
+}
+
+.container {
+    width: 90%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.site-header,
+.site-footer {
+    background: #1e1f3b;
+    color: #fff;
+}
+
+nav a {
+    color: #fff;
+    margin-right: 1rem;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+    background: #eef2ff;
+    font-size: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.messages {
+    list-style: none;
+    padding: 0;
+}
+
+.messages li {
+    background: #fff3cd;
+    border-left: 4px solid #ffae00;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+}
+
+button,
+.button {
+    background: #0066ff;
+    color: #fff;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button[disabled] {
+    background: #9aa1b8;
+    cursor: not-allowed;
+}

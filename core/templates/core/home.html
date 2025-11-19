@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Django 여정 시작{% endblock %}
+
+{% block content %}
+<section>
+    <h2>한 프로젝트로 Django 전 과정을 학습해보세요.</h2>
+    <p>각 앱은 특정 개념을 익히도록 설계되었습니다. README의 가이드를 따라 순서대로 따라오기만 하면 됩니다.</p>
+</section>
+
+<section class="card-grid">
+    {% for module in modules %}
+        <article class="card">
+            <h3>{{ module.title }}</h3>
+            <ul>
+                {% for topic in module.topics %}
+                    <li>{{ topic }}</li>
+                {% endfor %}
+            </ul>
+        </article>
+    {% endfor %}
+</section>
+
+<section class="card">
+    <h3>다음 스텝</h3>
+    <ol>
+        <li>가상환경을 만들고 <code>pip install -r requirements.txt</code></li>
+        <li><code>python manage.py migrate</code>로 DB 초기화</li>
+        <li><code>python manage.py runserver</code>로 서버 실행</li>
+        <li>README 체크리스트에 맞춰 앱을 순서대로 탐험</li>
+    </ol>
+</section>
+{% endblock %}

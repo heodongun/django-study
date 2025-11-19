@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}노트 작성{% endblock %}
+
+{% block content %}
+<h2>배운 내용을 바로 정리해보세요</h2>
+<form method="post" class="card">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">저장</button>
+</form>
+{% endblock %}

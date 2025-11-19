@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Learning Portal{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <h1>🧭 Django Learning Portal</h1>
+            <nav>
+                <a href="{% url 'core:home' %}">홈</a>
+                <a href="{% url 'core:roadmap' %}">로드맵</a>
+                <a href="{% url 'blog:post_list' %}">블로그</a>
+                <a href="{% url 'workshops:list' %}">워크숍</a>
+                <a href="{% url 'learning_api:workshop_list' %}">API</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'core:notes' %}">노트</a>
+                    <a href="{% url 'accounts:dashboard' %}">대시보드</a>
+                    <a href="{% url 'accounts:logout' %}">로그아웃</a>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}">로그인</a>
+                    <a href="{% url 'accounts:signup' %}">회원가입</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <div class="container">
+            <p>모듈별 예제를 따라 하며 Django를 끝까지 익혀보세요.</p>
+        </div>
+    </footer>
+</body>
+</html>
